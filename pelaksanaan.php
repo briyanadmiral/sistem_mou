@@ -114,14 +114,14 @@ $result = mysqli_query($conn, $query);
             <tr>
               <td><?= $no++ ?></td>
               <td><?= htmlspecialchars($row['nama_pelaksanaan']) ?></td>
-              <td><?= strftime('%d %B %Y', strtotime($row['tanggal_kegiatan'])) ?></td>
+              <td><?= date('d F Y', strtotime($row['tanggal_kegiatan'])) ?></td>
               <td>
                   <?php 
-                    if ($row['tanggal_selesai']) {
-                        echo strftime('%d %B %Y', strtotime($row['tanggal_selesai']));
-                    } else {
-                        echo "-";
-                    }
+                  if ($row['tanggal_selesai']) {
+                      echo date('d F Y', strtotime($row['tanggal_selesai']));
+                  } else {
+                      echo "-";
+                  }
                   ?>
               </td>
               <td><?= htmlspecialchars($row['pic_kegiatan']) ?></td>

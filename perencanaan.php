@@ -113,7 +113,7 @@ $result = mysqli_query($conn, $query);
               <tr>
                 <td><?= $no++ ?></td>
                 <td><?= htmlspecialchars($row['keg_perencanaan']) ?></td>
-                <td><?= $row['tanggal_rencana'] ? strftime('%d %B %Y', $tgl_rencana) : '-' ?></td>
+                <td><?= $row['tanggal_rencana'] ? date('d F Y', $tgl_rencana) : '-' ?></td>
                 <td><?= htmlspecialchars($row['pic_kegiatan']) ?></td>
                 <td><?= nl2br(htmlspecialchars($row['ket'])) ?></td>
                 <td class="action-buttons">

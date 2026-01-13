@@ -19,7 +19,7 @@ if ($data) {
     $cek = mysqli_query($conn, "SELECT * FROM pelaksanaan WHERE id_mou = $id_mou AND nama_pelaksanaan = '$kegiatan'");
     if (mysqli_num_rows($cek) === 0) {
         // Masukkan ke tabel pelaksanaan
-        $insert = mysqli_query($conn, "INSERT INTO pelaksanaan (id_mou, nama_pelaksanaan, tanggal_rencana, pic_kegiatan, status) 
+        $insert = mysqli_query($conn, "INSERT INTO pelaksanaan (id_mou, nama_pelaksanaan, tanggal_kegiatan, pic_kegiatan, status) 
             VALUES ($id_mou, '$kegiatan', " . ($tanggal ? "'$tanggal'" : "NULL") . ", " . ($pic ? "'$pic'" : "NULL") . ", 0)");
 
         if ($insert) {

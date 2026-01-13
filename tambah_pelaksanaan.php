@@ -15,11 +15,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $tanggal_kegiatan = mysqli_real_escape_string($conn, $_POST['tanggal_kegiatan']);
     $tanggal_selesai = mysqli_real_escape_string($conn, $_POST['tanggal_selesai']);
     $pic_kegiatan = mysqli_real_escape_string($conn, $_POST['pic_kegiatan']);
+    $status_kegiatan = mysqli_real_escape_string($conn, 0 );
+
 
     // Query INSERT terbaru
     $insert = mysqli_query($conn, 
-        "INSERT INTO pelaksanaan (id_mou, nama_pelaksanaan, tanggal_kegiatan, tanggal_selesai, pic_kegiatan)
-         VALUES ($id_mou, '$nama_pelaksanaan', '$tanggal_kegiatan', '$tanggal_selesai', '$pic_kegiatan')"
+        "INSERT INTO pelaksanaan (id_mou, nama_pelaksanaan, tanggal_kegiatan, tanggal_selesai, pic_kegiatan, status)
+         VALUES ($id_mou, '$nama_pelaksanaan', '$tanggal_kegiatan', '$tanggal_selesai', '$pic_kegiatan' , '$status_kegiatan')"
     );
 
     if ($insert) {
